@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Lab 11</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            color: #444;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(180, 100, 130, 0.12);
+            text-align: center;
+        }
+
+        h1 {
+            color: #c45b83;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f8c6d8;
+            margin: 15px 0;
+        }
+
+        .name {
+            color: #bd527c;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #80566a;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e8c3d2;
+            border-radius: 8px;
+            background: #fffafd;
+        }
+
+        input:focus {
+            outline: 2px solid #e8a8c2;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #d9789e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bd5d84;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #e4f5e9;
+            color: #287443;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Profile</h1>
+        <p class="subtitle">Manage your personal information</p>
+
+        {% if user.image_filename %}
+            <img
+                class="profile-picture"
+                src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+                alt="Profile Picture">
+        {% else %}
+            <p>No profile picture uploaded yet.</p>
+        {% endif %}
+
+        <h2 class="name">{{ user.display_name or user.username }}</h2>
+
+        <form method="POST"
+              action="{{ url_for('update_profile') }}"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Display Name</label>
+                <input
+                    type="text"
+                    name="display_name"
+                    value="{{ user.display_name or '' }}"
+                    placeholder="Enter your display name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Profile Picture</label>
+                <input
+                    type="file"
+                    name="profile_image"
+                    accept=".jpg,.jpeg,.png">
+            </div>
+
+            <button type="submit">Update Profile</button>
+
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <footer>
+            Lab 11 | Profile Management System
+        </footer>
+
+    </div>
+
+</body>
+</html>
+
